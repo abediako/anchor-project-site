@@ -1,169 +1,1250 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f242a">
-  <meta name="description" content="Anchor — an Android app encouraging students to reconnect with real life through small, meaningful quests.">
+  <meta name="description" content="Anchor — an Android app encouraging students to reconnect with real life through meaningful quests.">
   <title>Anchor — Less scrolling. More living.</title>
+
   <style>
-    :root { --ink:#15333a; --deep:#0d252b; --muted:#5c7375; --teal:#197f80; --mint:#b6e4d0; --paper:#f8faf7; --line:#dbe8e3; --surface:#fff; --sand:#f3e9dc; --orange:#edac6f; }
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}a{color:inherit}button{font:inherit}
-    .wrap{max-width:1110px;margin:0 auto;padding:0 30px}.eyebrow{font-size:.72rem;letter-spacing:.18em;font-weight:800;text-transform:uppercase;color:var(--teal)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(3.9rem,9vw,7.6rem);line-height:1;letter-spacing:-.075em;font-weight:780;margin-bottom:24px}h2{font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.1;letter-spacing:-.052em;margin-bottom:18px}h3{font-size:1.15rem;line-height:1.28;letter-spacing:-.02em;margin-bottom:10px}p{color:var(--muted)}
-    nav{position:sticky;z-index:10;top:0;background:rgba(248,250,247,.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}nav .wrap{min-height:73px;display:flex;align-items:center;justify-content:space-between;gap:24px}.logo{display:flex;gap:10px;align-items:center;text-decoration:none;font-weight:850;letter-spacing:-.05em;font-size:1.48rem;color:var(--deep)}.logomark{width:32px;height:32px;background:var(--teal);border-radius:11px;display:grid;place-items:center;color:white;font-size:21px;line-height:1}nav .links{display:flex;gap:25px;align-items:center;font-size:.84rem;font-weight:650}nav .links a{text-decoration:none}nav .links a:hover{color:var(--teal)}
-    .hero{background:var(--deep);color:white;overflow:hidden}.hero .wrap{min-height:570px;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center;padding-top:75px;padding-bottom:85px}.hero .eyebrow{color:var(--mint)}.hero p{color:#b8cdcd;max-width:550px;font-size:1.15rem}.hero-sub{font-size:1.32rem!important;color:white!important;font-weight:650;margin-bottom:12px}.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--mint);color:var(--deep);border-radius:999px;text-decoration:none;padding:12px 20px;font-weight:750;font-size:.9rem;margin:10px 10px 0 0}.cta.outline{border:1px solid #567176;background:transparent;color:white}.hero-graphic{position:relative;height:345px;display:grid;place-items:center}.ring{position:absolute;border:1px solid #4d7776;border-radius:50%;width:330px;height:330px}.ring:nth-child(2){width:250px;height:250px}.ring:nth-child(3){width:170px;height:170px}.center-icon{width:111px;height:111px;border-radius:34px;background:var(--mint);display:grid;place-items:center;color:var(--deep);font-size:70px;z-index:1;transform:rotate(-8deg);box-shadow:0 23px 65px #07151770}.float-tag{position:absolute;z-index:2;background:white;color:var(--deep);border-radius:12px;padding:9px 15px;font-size:.83rem;font-weight:720;box-shadow:0 8px 30px #0003}.float-tag.t1{top:35px;right:0}.float-tag.t2{bottom:35px;left:-10px}.float-tag.t3{bottom:6px;right:4px;background:var(--orange)}
-    section{padding:100px 0;scroll-margin-top:80px}.section-header{max-width:740px;margin-bottom:40px}.section-header p{font-size:1.05rem}.statement{font-size:clamp(1.45rem,3vw,2.3rem);font-weight:640;line-height:1.43;letter-spacing:-.037em;max-width:930px;margin-top:30px}.statement span{color:var(--teal)}.pill-line{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.pill{border:1px solid #bad0ca;padding:8px 14px;border-radius:100px;font-size:.81rem;font-weight:650;color:#476966}
-    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{background:white;border:1px solid var(--line);border-radius:20px;padding:28px;min-height:210px}.feature .glyph{font-size:1.6rem;margin-bottom:16px}.feature p{font-size:.92rem;margin-bottom:0}
-    .timeline-bg{background:#eaf2ed}.timeline{position:relative;padding-left:30px;border-left:2px solid #91c3b4;display:grid;gap:22px}.entry{position:relative;background:white;border:1px solid #d4e4da;border-radius:19px;padding:27px 29px}.entry:before{content:"";position:absolute;left:-39px;top:31px;width:15px;height:15px;background:var(--teal);border:5px solid #eaf2ed;border-radius:50%;box-sizing:content-box}.entry .date{font-size:.75rem;color:var(--teal);text-transform:uppercase;letter-spacing:.11em;font-weight:850;margin-bottom:8px}.entry h3{font-size:1.37rem}.entry p{margin-bottom:12px}.entry ul{padding-left:20px;color:#516c6d;margin:0}.entry li{margin:4px 0}.entry .note{font-size:.81rem;color:#68807d;margin:16px 0 0;border-top:1px solid #edf1ec;padding-top:11px}
-    .screen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}.screen{background:white;border:1px solid var(--line);border-radius:19px;overflow:hidden}.shot-frame{aspect-ratio:9/16;background:#e4efeb;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}.shot-frame img{height:100%;width:100%;object-fit:contain;position:absolute;inset:0}.placeholder{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#65827c}.placeholder i{font-style:normal;font-size:2rem}.placeholder small{font-size:.77rem;word-break:break-word}.screen-desc{padding:18px 20px}.screen-desc h3{margin:0 0 5px}.screen-desc p{font-size:.85rem;margin:0}
-    .two-col{display:grid;grid-template-columns:1.05fr .95fr;gap:38px}.slab{padding:33px;background:white;border:1px solid var(--line);border-radius:22px}.slab p:last-child{margin-bottom:0}.stack{display:flex;gap:8px;flex-wrap:wrap}.stack span{padding:8px 11px;border-radius:9px;background:#edf4ef;font-size:.8rem;font-weight:700;color:#31685f}
-    .contrib{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.contrib .slab{min-height:150px}.placeholder-label{display:inline-block;background:#fbf1de;color:#87632a;border-radius:6px;padding:2px 7px;font-size:.7rem;letter-spacing:.03em;font-weight:850;text-transform:uppercase}.resource-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.resource-links a{border:1px solid var(--line);background:white;border-radius:100px;padding:10px 16px;font-weight:720;font-size:.87rem;text-decoration:none}.resource-links a:hover{background:#eaf3ee}
-    footer{background:var(--deep);color:white;padding:52px 0}footer .wrap{display:flex;justify-content:space-between;gap:30px;align-items:center}footer p{color:#a7c3c2;margin:0;font-size:.86rem}
-    @media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:auto}.hero-graphic{height:285px}.ring{width:270px;height:270px}.ring:nth-child(2){width:210px;height:210px}.ring:nth-child(3){width:145px;height:145px}.feature-grid,.screen-grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}nav .links{gap:13px}}@media(max-width:520px){.wrap{padding:0 20px}nav .links{font-size:.75rem;gap:10px}nav .links a:nth-child(2){display:none}.hero .wrap{padding-top:58px;padding-bottom:60px}section{padding:70px 0}.feature-grid,.screen-grid,.contrib{grid-template-columns:1fr}.hero-graphic{display:none}.entry{padding:21px}.timeline{padding-left:22px}.entry:before{left:-31px}footer .wrap{display:block}footer p{margin-top:15px}}
+    :root {
+      --ink: #15333a;
+      --deep: #0d252b;
+      --muted: #5c7375;
+      --teal: #197f80;
+      --mint: #b6e4d0;
+      --paper: #f8faf7;
+      --line: #dbe8e3;
+      --surface: #fff;
+      --orange: #edac6f;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui,
+        -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      max-width: 1110px;
+      margin: 0 auto;
+      padding: 0 30px;
+    }
+
+    .eyebrow {
+      font-size: .72rem;
+      letter-spacing: .18em;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      font-size: clamp(3.9rem, 9vw, 7.6rem);
+      line-height: 1;
+      letter-spacing: -.075em;
+      font-weight: 780;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4.4vw, 3.3rem);
+      line-height: 1.1;
+      letter-spacing: -.052em;
+      margin-bottom: 18px;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.28;
+      margin-bottom: 10px;
+    }
+
+    p { color: var(--muted); }
+
+    /* NAVIGATION */
+
+    nav {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      background: rgba(248, 250, 247, .93);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav .wrap {
+      min-height: 73px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      text-decoration: none;
+      font-weight: 850;
+      letter-spacing: -.05em;
+      font-size: 1.48rem;
+      color: var(--deep);
+    }
+
+    .logomark {
+      width: 32px;
+      height: 32px;
+      background: var(--teal);
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 21px;
+    }
+
+    nav .links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      font-size: .84rem;
+      font-weight: 650;
+    }
+
+    nav .links a { text-decoration: none; }
+    nav .links a:hover { color: var(--teal); }
+
+    /* HERO */
+
+    .hero {
+      background: var(--deep);
+      color: white;
+      overflow: hidden;
+    }
+
+    .hero .wrap {
+      min-height: 570px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 35px;
+      align-items: center;
+      padding-top: 75px;
+      padding-bottom: 85px;
+    }
+
+    .hero p {
+      color: #b8cdcd;
+      max-width: 550px;
+      font-size: 1.15rem;
+    }
+
+    .hero-sub {
+      font-size: 1.32rem !important;
+      color: white !important;
+      font-weight: 650;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--mint);
+      color: var(--deep);
+      border-radius: 999px;
+      text-decoration: none;
+      padding: 12px 20px;
+      font-weight: 750;
+      font-size: .9rem;
+      margin: 10px 10px 0 0;
+    }
+
+    .cta.outline {
+      border: 1px solid #567176;
+      background: transparent;
+      color: white;
+    }
+
+    .hero-graphic {
+      position: relative;
+      height: 345px;
+      display: grid;
+      place-items: center;
+    }
+
+    .ring {
+      position: absolute;
+      border: 1px solid #4d7776;
+      border-radius: 50%;
+      width: 330px;
+      height: 330px;
+    }
+
+    .ring:nth-child(2) { width: 250px; height: 250px; }
+    .ring:nth-child(3) { width: 170px; height: 170px; }
+
+    .center-icon {
+      width: 111px;
+      height: 111px;
+      border-radius: 34px;
+      background: var(--mint);
+      display: grid;
+      place-items: center;
+      color: var(--deep);
+      font-size: 70px;
+      z-index: 1;
+      transform: rotate(-8deg);
+      box-shadow: 0 23px 65px #07151770;
+    }
+
+    .float-tag {
+      position: absolute;
+      z-index: 2;
+      background: white;
+      color: var(--deep);
+      border-radius: 12px;
+      padding: 9px 15px;
+      font-size: .83rem;
+      font-weight: 720;
+    }
+
+    .float-tag.t1 { top: 35px; right: 0; }
+    .float-tag.t2 { bottom: 35px; left: -10px; }
+    .float-tag.t3 {
+      bottom: 6px;
+      right: 4px;
+      background: var(--orange);
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 100px 0;
+      scroll-margin-top: 80px;
+    }
+
+    .section-header {
+      max-width: 740px;
+      margin-bottom: 40px;
+    }
+
+    .section-header p { font-size: 1.05rem; }
+
+    .statement {
+      font-size: clamp(1.45rem, 3vw, 2.3rem);
+      font-weight: 640;
+      line-height: 1.43;
+      letter-spacing: -.037em;
+      max-width: 930px;
+      margin-top: 30px;
+    }
+
+    .statement span { color: var(--teal); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 38px;
+    }
+
+    .pill-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .pill {
+      border: 1px solid #bad0ca;
+      padding: 8px 14px;
+      border-radius: 100px;
+      font-size: .81rem;
+      font-weight: 650;
+      color: #476966;
+    }
+
+    /* FEATURES */
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .feature {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      min-height: 210px;
+    }
+
+    .feature .glyph {
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+    }
+
+    .feature p {
+      font-size: .92rem;
+      margin-bottom: 0;
+    }
+
+    /* DEVELOPMENT TIMELINE */
+
+    .timeline-bg { background: #eaf2ed; }
+
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+      border-left: 2px solid #91c3b4;
+      display: grid;
+      gap: 22px;
+    }
+
+    .entry {
+      position: relative;
+      background: white;
+      border: 1px solid #d4e4da;
+      border-radius: 19px;
+      padding: 27px 29px;
+    }
+
+    .entry:before {
+      content: "";
+      position: absolute;
+      left: -39px;
+      top: 31px;
+      width: 15px;
+      height: 15px;
+      background: var(--teal);
+      border: 5px solid #eaf2ed;
+      border-radius: 50%;
+      box-sizing: content-box;
+    }
+
+    .entry .date {
+      font-size: .75rem;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: .11em;
+      font-weight: 850;
+      margin-bottom: 8px;
+    }
+
+    .entry h3 { font-size: 1.37rem; }
+    .entry p { margin-bottom: 12px; }
+
+    .entry ul {
+      padding-left: 20px;
+      color: #516c6d;
+      margin: 0;
+    }
+
+    .entry li { margin: 4px 0; }
+
+    .entry .note {
+      font-size: .81rem;
+      color: #68807d;
+      margin: 16px 0 0;
+      border-top: 1px solid #edf1ec;
+      padding-top: 11px;
+    }
+
+    /* SCREENSHOTS */
+
+    .screen-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 23px;
+    }
+
+    .screen {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      overflow: hidden;
+    }
+
+    .shot-frame {
+      aspect-ratio: 9 / 16;
+      background: #e4efeb;
+      overflow: hidden;
+    }
+
+    .shot-frame.single-shot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Two screenshots inside one card */
+
+    .shot-frame.dual-shot {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .dual-shot a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .dual-shot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 7px;
+    }
+
+    .shot-frame a:focus-visible {
+      outline: 3px solid var(--teal);
+    }
+
+    .screen-desc { padding: 18px 20px; }
+
+    .screen-desc h3 { margin: 0 0 5px; }
+
+    .screen-desc p {
+      font-size: .85rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* TEAM */
+
+    .contrib {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .slab {
+      min-width: 0;
+      padding: 33px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+    }
+
+    .slab p:last-child { margin-bottom: 0; }
+
+    .stack {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stack span {
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: #edf4ef;
+      font-size: .8rem;
+      font-weight: 700;
+      color: #31685f;
+    }
+
+    .resource-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+      grid-column: 1 / -1;
+    }
+
+    .resource-links a {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 100px;
+      padding: 10px 16px;
+      font-weight: 720;
+      font-size: .87rem;
+      text-decoration: none;
+    }
+
+    .resource-links a:hover { background: #eaf3ee; }
+
+    .ai-note { grid-column: 1 / -1; }
+
+    /* FOOTER */
+
+    footer {
+      background: var(--deep);
+      color: white;
+      padding: 52px 0;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: center;
+    }
+
+    footer p {
+      color: #a7c3c2;
+      margin: 0;
+      font-size: .86rem;
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @media (max-width: 900px) {
+      .contrib {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .hero .wrap {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-graphic { height: 285px; }
+      .ring { width: 270px; height: 270px; }
+      .ring:nth-child(2) { width: 210px; height: 210px; }
+      .ring:nth-child(3) { width: 145px; height: 145px; }
+
+      .feature-grid,
+      .screen-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .two-col { grid-template-columns: 1fr; }
+
+      nav .links { gap: 13px; }
+    }
+
+    @media (max-width: 520px) {
+      .wrap { padding: 0 20px; }
+
+      nav .links {
+        font-size: .75rem;
+        gap: 10px;
+      }
+
+      nav .links a:nth-child(2) { display: none; }
+
+      .hero .wrap {
+        padding-top: 58px;
+        padding-bottom: 60px;
+      }
+
+      section { padding: 70px 0; }
+
+      .feature-grid,
+      .screen-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-graphic { display: none; }
+
+      .entry { padding: 21px; }
+      .timeline { padding-left: 22px; }
+      .entry:before { left: -31px; }
+
+      footer .wrap { display: block; }
+      footer p { margin-top: 15px; }
+    }
   </style>
 </head>
+
 <body>
-  <nav><div class="wrap"><a class="logo" href="#top"><span class="logomark" aria-hidden="true">⚓</span> Anchor</a><div class="links"><a href="#idea">The idea</a><a href="#features">Features</a><a href="#journey">Dev journal</a><a href="#screens">Screenshots</a><a href="#team">Team</a></div></div></nav>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="#top">
+        <span class="logomark" aria-hidden="true">⚓</span>
+        Anchor
+      </a>
+
+      <div class="links">
+        <a href="#idea">The idea</a>
+        <a href="#features">Features</a>
+        <a href="#journey">Dev journal</a>
+        <a href="#screens">Screenshots</a>
+        <a href="#team">Team</a>
+      </div>
+    </div>
+  </nav>
+
   <main id="top">
-    <header class="hero"><div class="wrap"><div><h1>Less scrolling.<br>More living.</h1><p class="hero-sub">Meet Anchor.</p><p>A mobile app that turns “I should get off my phone” into something small, meaningful, and real. Discover quests, explore nearby places, and find someone to experience them with.</p><a class="cta" href="#journey">Follow the build ↗</a><a class="cta outline" href="#screens">See the app</a></div><div class="hero-graphic" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="center-icon">⚓</div><div class="float-tag t1">☀  A new daily quest</div><div class="float-tag t2">📍 Explore somewhere new</div><div class="float-tag t3">♡  Go together</div></div></div></header>
-    <section id="idea"><div class="wrap"><div class="eyebrow">01 / Why Build It?</div><div class="statement">We’re always communicating. <span>But are we actually connecting?</span></div><div class="two-col" style="margin-top:30px"><div><p>
-  The idea behind Anchor originally came from a team project
-  in Innovation and New Ventures during Fall 2025.
-  We were exploring the relationship between phone dependency,
-  digital consumption, and meaningful real-world connection.
-  We kept coming back to one question: we're always
-  communicating, but are we actually connecting?
-</p>
 
-<p>
-  That project introduced the idea of using small, achievable
-  challenges to encourage people to put their phones down
-  and engage more with the world around them.
-  Rather than focusing on blocking apps or restricting screen
-  time, we wanted to create something that gave people
-  a reason to step away from their phones.
-</p>
+    <!-- HERO -->
+    <header class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Less scrolling.<br>More living.</h1>
+          <p class="hero-sub">Meet Anchor.</p>
 
-<p>
-  In Fall 2026, I revisited the concept for CS 4720:
-  Mobile Application Development. The focus shifted from
-  exploring the product idea to building a native Android
-  application with real users, location-based activities,
-  personalized goals, and social interactions.
-</p><div class="pill-line"><span class="pill">Support, not surveillance</span><span class="pill">Motivation, not monitoring</span><span class="pill">Real connection</span></div></div></div></div></section>
-    <section id="features" style="padding-top:35px"><div class="wrap"><div class="section-header"><div class="eyebrow">02 / What Anchor does</div><h2>Small quests. Real-world momentum.</h2><p>A combination of daily prompts, personal goals, location discovery, and social encouragement.</p></div><div class="feature-grid"><div class="feature"><div class="glyph">☀️</div><h3>Daily & featured quests</h3><p>Swap the daily quest or browse a rotating weekly selection of new activities.</p></div><div class="feature"><div class="glyph">◎</div><h3>Personal goals</h3><p>Create goals and connect them to quests, turning individual outings into longer-term progress.</p></div><div class="feature"><div class="glyph">📍</div><h3>Explore nearby</h3><p>Use Google Maps, GPS check-ins, and Geoapify to discover actual cafés, parks, libraries, and museums.</p></div><div class="feature"><div class="glyph">♡</div><h3>Find a buddy</h3><p>Discover students open to the same quest, share a mini-profile, and invite someone to participate.</p></div><div class="feature"><div class="glyph">✉</div><h3>Chat & invitations</h3><p>Manage invitations and message a buddy after connecting through a quest.</p></div><div class="feature"><div class="glyph">◷</div><h3>Screen-time awareness</h3><p>See an estimate of foreground app activity while keeping the emphasis on what to do away from the screen.</p></div></div></div></section>
-    <section id="journey" class="timeline-bg"><div class="wrap"><div class="section-header"><div class="eyebrow">03 / Development journey</div><h2>From idea to Android app.</h2><p>A milestone-based record of how our thinking and implementation changed during Fall 2026. Entries use course milestones and documented development sessions; some represent work across several days.</p></div><div class="timeline">
-    <article class="entry">
-  <div class="date">
-    Fall 2025 · Original Concept
-  </div>
+          <p>
+            A mobile app that turns “I should get off my phone”
+            into something small, meaningful, and real.
+            Discover quests, explore nearby places, and find
+            someone to experience them with.
+          </p>
 
-  <h3>
-    The idea begins in Innovation and New Ventures
-  </h3>
+          <a class="cta" href="#journey">Follow the build ↗</a>
+          <a class="cta outline" href="#screens">See the app</a>
+        </div>
 
-  <p>
-    Anchor's roots go back to a team project in
-    Innovation and New Ventures at the University
-    of Virginia. We explored how students could
-    develop healthier relationships with their phones
-    while building more meaningful connections
-    outside of digital spaces.
-  </p>
+        <div class="hero-graphic" aria-hidden="true">
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="center-icon">⚓</div>
+          <div class="float-tag t1">☀ A new daily quest</div>
+          <div class="float-tag t2">📍 Explore somewhere new</div>
+          <div class="float-tag t3">♡ Go together</div>
+        </div>
+      </div>
+    </header>
 
-  <p>
-    The central idea was to move beyond tracking or
-    restricting screen time. Instead, we wanted to
-    encourage small real-world actions that could
-    make everyday life feel more engaging.
-  </p>
+    <!-- THE IDEA -->
+    <section id="idea">
+      <div class="wrap">
+        <div class="eyebrow">01 / Why Build It?</div>
 
-  <ul>
-    <li>
-      Identified phone dependency and disconnected
-      digital interactions as the central problem.
-    </li>
-    <li>
-      Explored real-world micro-challenges as a
-      potential solution.
-    </li>
-    <li>
-      Established the foundation for what would
-      eventually become Anchor.
-    </li>
-  </ul>
+        <div class="statement">
+          We’re always communicating.
+          <span>But are we actually connecting?</span>
+        </div>
 
-  <p class="note">
-    This stage focused on developing the original
-    concept. The Android application was developed
-    later for CS 4720 in Fall 2026.
-  </p>
-</article>
-      
-      <article class="entry">
-  <div class="date">
-    October 8–27, 2026 · Revisiting the Concept &amp; Pitch
-  </div>
+        <div class="two-col" style="margin-top:30px">
+          <div>
+            <p>
+              The idea behind Anchor originally came from a
+              team project in Innovation and New Ventures
+              during Fall 2025. We were exploring the
+              relationship between phone dependency, digital
+              consumption, and meaningful real-world connection.
+            </p>
 
-  <h3>
-    Turning the original idea into a mobile app
-  </h3>
+            <p>
+              That project introduced the idea of using small,
+              achievable challenges to encourage people to
+              put their phones down and engage more with the
+              world around them. Rather than focusing on
+              blocking apps or restricting screen time, we
+              wanted to give people a reason to step away
+              from their phones.
+            </p>
 
-  <p>
-    When CS 4720 gave us the opportunity to build
-    an Android application, we revisited the concept
-    developed during Innovation and New Ventures.
-    The challenge was figuring out how to translate
-    the original vision into something interactive,
-    practical, and achievable within a semester.
-  </p>
+            <p>
+              In Fall 2026, I revisited the concept for
+              CS 4720: Mobile Application Development.
+              The focus shifted from exploring the product
+              idea to building a native Android application
+              with real users, location-based activities,
+              personalized goals, and social interactions.
+            </p>
 
-  <p>
-    We narrowed the focus to daily micro-challenges,
-    location-based activities, personal goals, and
-    opportunities to connect with other students.
-  </p>
+            <div class="pill-line">
+              <span class="pill">Support, not surveillance</span>
+              <span class="pill">Motivation, not monitoring</span>
+              <span class="pill">Real connection</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <ul>
-    <li>
-      Refined Anchor's purpose around encouraging
-      offline activities rather than monitoring
-      screen time alone.
-    </li>
-    <li>
-      Organized quests into Social, Outdoors,
-      Creative, and Mindful categories.
-    </li>
-    <li>
-      Planned the initial login, Home, and quest
-      detail experiences.
-    </li>
-    <li>
-      Presented the updated concept for our
-      CS 4720 project pitch.
-    </li>
-  </ul>
+    <!-- FEATURES -->
+    <section id="features" style="padding-top:35px">
+      <div class="wrap">
+        <div class="section-header">
+          <div class="eyebrow">02 / What Anchor does</div>
+          <h2>Small quests. Real-world momentum.</h2>
+          <p>
+            A combination of daily prompts, personal goals,
+            location discovery, and social encouragement.
+          </p>
+        </div>
 
-  <p class="note">
-    Course pitch milestone: October 27, 2026.
-  </p>
-</article>
-      <article class="entry"><div class="date">Week of November 9 · Show & Tell 1</div><h3>Wireframes, data model, and security planning</h3><p>To keep a potentially large product achievable within the semester, we narrowed the initial screens and mapped out how users, quests, goals, and buddy sessions would connect in Firestore.</p><ul><li>Prepared early wireframes, including the authentication flow.</li><li>Designed collections for profiles, goals, completions, quests, buddy sessions, and messages.</li><li>Sketched owner-only data access and member-only messaging rules.</li></ul><p class="note">The original proposal included social functionality that still needed implementation at the next milestone.</p></article>
-      <article class="entry"><div class="date">November 19 · Show & Tell 2</div><h3>First working components—and an honest gap list</h3><p>By the second checkpoint, the app had core quest and progress flows, location features, usage awareness, and profile functionality. We also documented what still wasn't working or connected.</p><ul><li>Added first-sign-in profile setup and username handling.</li><li>Combined profile and settings into a more cohesive flow.</li><li>Identified gaps in check-in feedback, goal progress integration, and completed-quest filtering.</li><li>Recognized that two test devices/emulators would be needed to demonstrate cross-user interactions.</li></ul><p class="note">Buddy discovery and chat were still upcoming work at this stage.</p></article>
-      <article class="entry"><div class="date">Late November–early December · Integration push</div><h3>Making quests more social—and more local</h3><p>The next push focused on turning independent app pieces into connected experiences. We explored event and location data sources; after access and reliability issues with earlier API approaches, we moved toward Geoapify for nearby place discovery.</p><ul><li>Designed invitations, mini-profiles, and opt-in buddy discovery.</li><li>Planned Maps + Discover Nearby as one Explore experience.</li><li>Shifted the API concept from displaying places to generating actionable quests.</li><li>Connected quest completion more directly to goal tracking.</li></ul><p class="note">This phase spans several development sessions rather than one exact release date.</p></article>
-      <article class="entry"><div class="date">December 7–8 · Final feature build</div><h3>From a working prototype to a connected product</h3><p>In the final development sessions, we concentrated on the social workflow, seeded quest data, map-to-quest navigation, and finishing the interactions that make Anchor feel complete.</p><ul><li>Seeded 30 Firestore quests: 12 location-based and 18 anywhere activities.</li><li>Implemented buddy invitations and in-app conversations.</li><li>Integrated Geoapify nearby places as playable, location-based quests.</li><li>Added goal linking for quests and weekly featured quest selection.</li><li>Improved notification, completed-quest buddy availability, and navigation behavior.</li></ul><p class="note">The project was also tested across accounts and checked against Firestore access rules.</p></article>
-      <article class="entry"><div class="date">December 8 · Final submission</div><h3>Ready to show the experience, not just the code</h3><p>The final stage focused on a build that installs on another device, clear documentation, screenshots, and presenting the project's evolution honestly—from initial sketches to an app with cloud-backed user interaction.</p><ul><li>Prepare the final APK and source repository.</li><li>Document Firebase, Maps, and Geoapify setup.</li><li>Publish the README, AI-use disclosure, and this development journal.</li></ul><p class="note">Submission tasks are described here as a milestone, not a claim that every file has already been uploaded.</p></article>
-    </div></div></section>
-    <section id="screens"><div class="wrap"><div class="section-header"><div class="eyebrow">04 / Final app</div><h2>Inside Anchor.</h2><p>Final Android screenshots from our main user journeys. Add your PNG files to the <code>screenshots/</code> folder to populate this gallery.</p></div><div class="screen-grid">
-      <div class="screen"><div class="shot-frame"><img src="anchor_home.png" alt="Anchor home screen showing daily and featured quests" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'"></div><div class="screen-desc"><h3>Home</h3><p>Daily quests, featured activities, and goals in progress.</p></div></div>
-      <div class="screen"><div class="shot-frame"><img src="anchor_explorereal.png" alt="Anchor Explore screen with location quests on a map" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'"></div><div class="screen-desc"><h3>Explore</h3><p>Location quests, nearby places, and GPS check-ins.</p></div></div>
-      <div class="screen"><div class="shot-frame"><img src="anchor_goals.png" alt="Anchor goal creation and progress screen" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'"></div><div class="screen-desc"><h3>Goals</h3><p>Personalized progress supported by completed quests.</p></div></div>
-      <div class="screen"><div class="shot-frame"><img src="anchor_buddy.png" alt="Anchor quest buddy discovery or invitation" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'"></div><div class="screen-desc"><h3>Buddy discovery</h3><p>Shared quests and invitations to connect.</p></div></div>
-      <div class="screen"><div class="shot-frame"><img src="anchor_messages.png" alt="Anchor chat screen with a quest buddy" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'"></div><div class="screen-desc"><h3>Messages</h3><p>Invitations and one-to-one conversations.</p></div></div>
-      <div class="screen"><div class="shot-frame"><img src="anchor_profile(1).png" alt="Anchor profile and preferences screen" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'"></div><div class="screen-desc"><h3>Profile</h3><p>Personal details, app settings, and activity awareness.</p></div></div>
-    </div></div></section>
-    <section id="team" style="background:#f0f4f0"><div class="wrap"><div class="section-header"><div class="eyebrow">05 / People & process</div><h2>Built for CS 4720.</h2><p>University of Virginia · Mobile Application Development · Fall 2026</p></div><div class="contrib"><div class="slab"><h3 style="margin-top:14px">Team members</h3><p>Developed by Audrey Bediako</p></div><div class="two-col" style="margin-top:22px"><div class="slab"><h3>Technology</h3><p>Native Android with Kotlin and Jetpack Compose. Firebase Authentication and Firestore power user accounts and shared data; Google Maps and GPS support check-ins; Geoapify helps discover nearby places; Android DataStore saves local preferences.</p><div class="stack"><span>Kotlin</span><span>Jetpack Compose</span><span>Firebase</span><span>Firestore</span><span>Google Maps</span><span>Geoapify</span><span>DataStore</span></div></div><div class="slab"><h3>What we learned</h3><p>Building a social app means more than putting screens together. We had to design how two users interact, enforce cloud security rules, handle location permissions, distinguish estimated usage time from actual scrolling, and iterate when an external API didn't fit the use case.</p><p>Our biggest change was moving from independent features toward a complete loop: discover a quest, connect with someone, complete it, and see the progress.</p></div></div><div class="resource-links"><a href="https://docs.google.com/presentation/d/1JnYa3FfDsauJ0WJDEf6sVhJ3fO82GItaAHzhVFe95ug/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Pitch slides ↗</a><a href="#screens">Final screenshots ↗</a></div><p style="font-size:.77rem;margin-top:18px">AI tools assisted with brainstorming, implementation drafts, debugging, and documentation. The project README contains the full AI-usage disclosure.</p></div></section>
+        <div class="feature-grid">
+
+          <div class="feature">
+            <div class="glyph">☀️</div>
+            <h3>Daily & featured quests</h3>
+            <p>
+              Swap the daily quest or browse a rotating
+              weekly selection of new activities.
+            </p>
+          </div>
+
+          <div class="feature">
+            <div class="glyph">◎</div>
+            <h3>Personal goals</h3>
+            <p>
+              Create goals and connect them to quests,
+              turning individual outings into longer-term progress.
+            </p>
+          </div>
+
+          <div class="feature">
+            <div class="glyph">📍</div>
+            <h3>Explore nearby</h3>
+            <p>
+              Use Google Maps, GPS check-ins, and Geoapify
+              to discover cafés, parks, libraries, and museums.
+            </p>
+          </div>
+
+          <div class="feature">
+            <div class="glyph">♡</div>
+            <h3>Find a buddy</h3>
+            <p>
+              Discover students open to the same quest,
+              share a mini-profile, and invite someone to participate.
+            </p>
+          </div>
+
+          <div class="feature">
+            <div class="glyph">✉</div>
+            <h3>Chat & invitations</h3>
+            <p>
+              Manage invitations and message a buddy
+              after connecting through a quest.
+            </p>
+          </div>
+
+          <div class="feature">
+            <div class="glyph">◷</div>
+            <h3>Screen-time awareness</h3>
+            <p>
+              See an estimate of foreground app activity
+              while keeping the emphasis on what to do
+              away from the screen.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVELOPMENT JOURNAL -->
+    <section id="journey" class="timeline-bg">
+      <div class="wrap">
+
+        <div class="section-header">
+          <div class="eyebrow">03 / Development journey</div>
+          <h2>From idea to Android app.</h2>
+          <p>
+            A milestone-based record of how the concept and
+            implementation evolved. Entries reflect course
+            milestones and documented development sessions.
+          </p>
+        </div>
+
+        <div class="timeline">
+
+          <article class="entry">
+            <div class="date">Fall 2025 · Original Concept</div>
+            <h3>The idea begins in Innovation and New Ventures</h3>
+
+            <p>
+              Anchor's roots go back to a team project in
+              Innovation and New Ventures at UVA.
+              We explored how students could develop
+              healthier relationships with their phones
+              while building more meaningful connections
+              outside digital spaces.
+            </p>
+
+            <p>
+              The central idea was to move beyond tracking
+              or restricting screen time and instead
+              encourage small real-world actions.
+            </p>
+
+            <ul>
+              <li>Identified phone dependency as a central problem.</li>
+              <li>Explored real-world micro-challenges as a solution.</li>
+              <li>Established the concept that became Anchor.</li>
+            </ul>
+
+            <p class="note">
+              This stage focused on the original concept.
+              The Android application was developed later
+              for CS 4720 in Fall 2026.
+            </p>
+          </article>
+
+          <article class="entry">
+            <div class="date">
+              October 8–27, 2026 · Concept & Pitch
+            </div>
+            <h3>Turning the original idea into a mobile app</h3>
+
+            <p>
+              When CS 4720 provided an opportunity to build
+              an Android application, I revisited the concept
+              from Innovation and New Ventures.
+              The challenge was translating the original vision
+              into something interactive and achievable
+              within one semester.
+            </p>
+
+            <ul>
+              <li>Refined the focus toward offline activities.</li>
+              <li>Organized quests into four categories.</li>
+              <li>Planned login, Home, and quest detail screens.</li>
+              <li>Presented the concept for the course pitch.</li>
+            </ul>
+
+            <p class="note">
+              Course pitch milestone: October 27, 2026.
+            </p>
+          </article>
+
+          <article class="entry">
+            <div class="date">
+              Week of November 9 · Show & Tell 1
+            </div>
+            <h3>Wireframes, data model, and security planning</h3>
+
+            <p>
+              To keep the project achievable, I narrowed
+              the initial screens and mapped out how users,
+              quests, goals, and buddy sessions would connect
+              through Cloud Firestore.
+            </p>
+
+            <ul>
+              <li>Prepared early wireframes and authentication flows.</li>
+              <li>Designed Firestore collections and relationships.</li>
+              <li>Planned private user data and shared messaging access.</li>
+            </ul>
+
+            <p class="note">
+              The social features were part of the plan,
+              but still needed implementation.
+            </p>
+          </article>
+
+          <article class="entry">
+            <div class="date">
+              November 19 · Show & Tell 2
+            </div>
+            <h3>First working components and remaining gaps</h3>
+
+            <p>
+              By the second checkpoint, Anchor included
+              core quest functionality, user profiles,
+              location features, and screen-time awareness.
+              I also identified several areas that needed
+              more development.
+            </p>
+
+            <ul>
+              <li>Added first-sign-in profile setup.</li>
+              <li>Combined profile and settings functionality.</li>
+              <li>Identified gaps in check-in feedback and goal progress.</li>
+              <li>Planned testing across two devices or emulators.</li>
+            </ul>
+
+            <p class="note">
+              Buddy discovery and chat were not yet implemented
+              at this milestone.
+            </p>
+          </article>
+
+          <article class="entry">
+            <div class="date">
+              Late November–Early December · Integration
+            </div>
+            <h3>Making quests more social and more local</h3>
+
+            <p>
+              The next phase focused on connecting separate
+              features into complete user experiences.
+              I explored external APIs and eventually selected
+              Geoapify for nearby location discovery.
+            </p>
+
+            <ul>
+              <li>Designed invitations and public mini-profiles.</li>
+              <li>Planned opt-in buddy discovery.</li>
+              <li>Combined Maps and nearby places into Explore.</li>
+              <li>Expanded location discovery into playable quests.</li>
+              <li>Worked on connecting quests to personal goals.</li>
+            </ul>
+
+            <p class="note">
+              This work took place across multiple
+              development sessions.
+            </p>
+          </article>
+
+          <article class="entry">
+            <div class="date">
+              December 7–8 · Final Feature Build
+            </div>
+            <h3>From a prototype to a connected experience</h3>
+
+            <p>
+              During the final development push, I concentrated
+              on completing the core experience, integrating
+              social functionality, improving navigation,
+              and connecting quest progress to other features.
+            </p>
+
+            <ul>
+              <li>Seeded 30 Firestore quests: 12 location quests and 18 anywhere quests.</li>
+              <li>Implemented buddy invitations and conversations.</li>
+              <li>Integrated Geoapify places into playable quests.</li>
+              <li>Added quest-to-goal linking.</li>
+              <li>Implemented rotating weekly featured quests.</li>
+              <li>Improved navigation and completed-quest buddy availability.</li>
+              <li>Tested account interactions and Firestore permissions.</li>
+            </ul>
+          </article>
+
+          <article class="entry">
+            <div class="date">
+              December 8 · Final Submission
+            </div>
+            <h3>Preparing Anchor for submission</h3>
+
+            <p>
+              The final stage focused on testing the complete
+              app, preparing an installable APK, documenting
+              the implementation, and presenting the project's
+              development honestly.
+            </p>
+
+            <ul>
+              <li>Finalize APK and GitHub repository.</li>
+              <li>Document Firebase, Google Maps, and Geoapify setup.</li>
+              <li>Prepare screenshots and README documentation.</li>
+              <li>Publish the development journal.</li>
+            </ul>
+
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREENSHOT GALLERY -->
+    <section id="screens">
+      <div class="wrap">
+
+        <div class="section-header">
+          <div class="eyebrow">04 / Final App</div>
+          <h2>Inside Anchor.</h2>
+          <p>
+            Final Android screenshots from the main user journeys.
+            Click Buddy or Profile screenshots to view them at full size.
+          </p>
+        </div>
+
+        <div class="screen-grid">
+
+          <!-- HOME -->
+          <article class="screen">
+            <div class="shot-frame single-shot">
+              <img
+                src="anchor_home.png"
+                alt="Anchor Home screen"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="screen-desc">
+              <h3>Home</h3>
+              <p>
+                Daily quests, featured activities,
+                and goals in progress.
+              </p>
+            </div>
+          </article>
+
+          <!-- EXPLORE -->
+          <article class="screen">
+            <div class="shot-frame single-shot">
+              <img
+                src="anchor_explorereal.png"
+                alt="Anchor Explore map"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="screen-desc">
+              <h3>Explore</h3>
+              <p>
+                Location quests, nearby places,
+                and GPS check-ins.
+              </p>
+            </div>
+          </article>
+
+          <!-- GOALS -->
+          <article class="screen">
+            <div class="shot-frame single-shot">
+              <img
+                src="anchor_goals.png"
+                alt="Anchor Goals screen"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="screen-desc">
+              <h3>Goals</h3>
+              <p>
+                Personalized progress supported
+                by completed quests.
+              </p>
+            </div>
+          </article>
+
+          <!-- BUDDY: TWO SCREENSHOTS -->
+          <article class="screen">
+            <div class="shot-frame dual-shot">
+
+              <a
+                href="anchor_buddy.png"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Buddy screenshot one"
+              >
+                <img
+                  src="anchor_buddy.png"
+                  alt="Buddy discovery screen"
+                  loading="lazy"
+                >
+              </a>
+
+              <a
+                href="anchor_buddy2.png"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Buddy screenshot two"
+              >
+                <img
+                  src="anchor_buddy2.png"
+                  alt="Buddy invitations screen"
+                  loading="lazy"
+                >
+              </a>
+
+            </div>
+
+            <div class="screen-desc">
+              <h3>Buddy discovery</h3>
+              <p>
+                Find people interested in the same quest
+                and invite them to join.
+              </p>
+            </div>
+          </article>
+
+          <!-- MESSAGES -->
+          <article class="screen">
+            <div class="shot-frame single-shot">
+              <img
+                src="anchor_message.png"
+                alt="Anchor Messages screen"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="screen-desc">
+              <h3>Messages</h3>
+              <p>
+                Invitations and one-to-one conversations.
+              </p>
+            </div>
+          </article>
+
+          <!-- PROFILE: TWO SCREENSHOTS -->
+          <article class="screen">
+            <div class="shot-frame dual-shot">
+
+              <a
+                href="anchor_profile(1).png"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Profile screenshot one"
+              >
+                <img
+                  src="anchor_profile(1).png"
+                  alt="Anchor Profile screen"
+                  loading="lazy"
+                >
+              </a>
+
+              <a
+                href="anchor_profile(2).png"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Profile screenshot two"
+              >
+                <img
+                  src="anchor_profile(2).png"
+                  alt="Anchor Settings screen"
+                  loading="lazy"
+                >
+              </a>
+
+            </div>
+
+            <div class="screen-desc">
+              <h3>Profile</h3>
+              <p>
+                Personal details, settings,
+                and activity awareness.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PEOPLE AND PROCESS -->
+    <section id="team" style="background:#f0f4f0">
+      <div class="wrap">
+
+        <div class="section-header">
+          <div class="eyebrow">05 / People & Process</div>
+          <h2>Built for CS 4720.</h2>
+          <p>
+            University of Virginia ·
+            Mobile Application Development · Fall 2026
+          </p>
+        </div>
+
+        <div class="contrib">
+
+          <!-- TEAM CARD -->
+          <div class="slab">
+            <h3>Team members</h3>
+
+            <p>Developed by Audrey Bediako.</p>
+
+            <p>
+              App design, Android development, Firebase
+              integration, location and buddy features,
+              testing, and documentation.
+            </p>
+          </div>
+
+          <!-- TECHNOLOGY CARD -->
+          <div class="slab">
+            <h3>Technology</h3>
+
+            <p>
+              Native Android with Kotlin and Jetpack Compose.
+              Firebase Authentication and Firestore power
+              user accounts and shared data. Google Maps
+              and GPS support check-ins. Geoapify helps
+              discover nearby places, and Android DataStore
+              saves local preferences.
+            </p>
+
+            <div class="stack">
+              <span>Kotlin</span>
+              <span>Jetpack Compose</span>
+              <span>Firebase</span>
+              <span>Firestore</span>
+              <span>Google Maps</span>
+              <span>Geoapify</span>
+              <span>DataStore</span>
+            </div>
+          </div>
+
+          <!-- LESSONS CARD -->
+          <div class="slab">
+            <h3>What I learned</h3>
+
+            <p>
+              Building a social app means more than putting
+              screens together. I had to design how two users
+              interact, enforce cloud security rules, handle
+              location permissions, distinguish estimated
+              usage time from actual scrolling, and iterate
+              when an external API didn't fit the use case.
+            </p>
+
+            <p>
+              The biggest change was moving from independent
+              features toward a complete loop: discover a quest,
+              connect with someone, complete it, and see
+              the progress.
+            </p>
+          </div>
+
+          <!-- LINKS -->
+          <div class="resource-links">
+
+            <a
+              href="https://docs.google.com/presentation/d/1JnYa3FfDsauJ0WJDEf6sVhJ3fO82GItaAHzhVFe95ug/edit?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Pitch slides ↗
+            </a>
+
+            <a href="#screens">
+              Final screenshots ↗
+            </a>
+
+          </div>
+
+          <p class="ai-note" style="font-size:.77rem;margin-top:4px">
+            AI tools assisted with brainstorming, implementation
+            drafts, debugging, and documentation. The project
+            README contains the full AI-usage disclosure.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
   </main>
-  <footer><div class="wrap"><div><div class="logo" style="color:white;margin-bottom:8px"><span class="logomark">⚓</span> Anchor</div><p>Less scrolling. More living.</p></div><p>CS 4720 · University of Virginia · Fall 2026</p></div></footer>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div>
+        <div class="logo" style="color:white;margin-bottom:8px">
+          <span class="logomark">⚓</span>
+          Anchor
+        </div>
+
+        <p>Less scrolling. More living.</p>
+      </div>
+
+      <p>
+        CS 4720 · University of Virginia · Fall 2026
+      </p>
+    </div>
+  </footer>
+
 </body>
 </html>
+
